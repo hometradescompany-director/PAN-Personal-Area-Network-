@@ -64,3 +64,6 @@ test('explicit transport uses configured HTTPS recipient and validates only a st
   await assert.rejects(deliverFederationOffer(input,{...config,endpoint:'http://recipient.example/api/pan/genome-offers/v1'}));
   await assert.rejects(deliverFederationOffer(input,{...config,fetchImpl:async()=>new Response(JSON.stringify({contract:'wrong'}))}));
 });
+
+// Run FAM regression tests through existing PAN CI entrypoint.
+import "./fam.test.mjs";
