@@ -185,3 +185,8 @@ async function main() {
   else console.log('PAN commands: health | inventory <metadata.json> | import <selected-file> [archive|solitaire-witness] | serve [port] | offer <reviewed-offer.json> --confirm-send');
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href)main().catch(e=>{console.error(e.message);process.exitCode=1;});
+
+// Additive FAM interface; existing PAN custody remains unchanged.
+export { createFellowshipMesh, FAM } from "./fam.mjs";
+
+export { persistFellowshipWitness, verifyFellowshipWitness } from "./fam-witness.mjs";
